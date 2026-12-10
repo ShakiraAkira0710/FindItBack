@@ -1,0 +1,78 @@
+# Sensitive external configuration & credentials
+_config/
+*_config/
+finditback_mail.php
+.env
+.env.*
+*.local.php
+
+# Runtime uploaded user files & private documents
+uploads/*
+!uploads/.htaccess
+!uploads/private/
+uploads/private/*
+!uploads/private/.htaccess
+!uploads/private/claim_evidence/
+uploads/private/claim_evidence/*
+!uploads/private/claim_evidence/.htaccess
+!uploads/private/id_documents/
+uploads/private/id_documents/*
+!uploads/private/id_documents/.htaccess
+!uploads/avatars/
+uploads/avatars/*
+!uploads/avatars/.htaccess
+
+# Backups, logs & temp artifacts
+*.bak
+*.log
+*.tmp
+_backups/
+scratch/
+
+
+# Secrets and environment files
+.env
+.env.*
+!.env.example
+config/secrets.php
+
+# Private user uploads
+uploads/ids/
+uploads/private/
+uploads/avatars/
+
+# Temporary and backup files
+*.log
+*.tmp
+*.bak
+*.old
+*.zip
+*.sql.gz
+
+# Operating system and editor files
+.DS_Store
+Thumbs.db
+.vscode/
+
+# Local development files
+test.php
+phpinfo.php
+
+# User-uploaded files and private data
+uploads/*
+!uploads/.htaccess
+
+# Uploaded user files
+uploads/*
+!uploads/.htaccess
+
+# Suspicious temporary files - review before removing
+/fetch())
+/fetchColumn()
+/fetchColumn().PHP_EOL
+/file($f))
+
+# Admin setup utility - exclude until reviewed
+/create_admin.php
+
+/powershell.bat
