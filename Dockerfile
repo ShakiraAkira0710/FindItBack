@@ -8,11 +8,18 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 
 # Ensure only the PHP-compatible Apache MPM is enabled
 # Explicitly remove all enabled MPM configurations
-RUN rm -f /etc/apache2/mods-enabled/mpm_*.load \
-          /etc/apache2/mods-enabled/mpm_*.conf \
-    && a2enmod mpm_prefork rewrite headers \
-    && apache2ctl -M \
-    && apache2ctl configtest
+
+RUN set -eux; \
+    find /etc/apache2/mods-enabled -maxdepth 1 \
+      \( -name 'mpm_*.load' -o -name 'mpm_*.conf' \) -delete; \
+    a2enmod mpm_prefork rewrite headers; \
+    echo "=== ENABLED MPM CONFIGURATION ==="; \
+    ls -la /etc/apache2/mods-enabled/mpm_* || true; \
+    echo "=== LOADED APACHE MODULES ==="; \
+    apache2ctl -M; \
+    echo "=== APACHE CONFIGURATION TEST ==="; \
+    apache2ctl configtest
+
 
 # Configure Apache and protect private uploads
 RUN printf '%s\n' \
