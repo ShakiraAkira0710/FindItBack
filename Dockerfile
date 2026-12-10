@@ -4,8 +4,11 @@ FROM php:8.2-apache
 RUN apt-get update && apt-get install -y --no-install-recommends \
     libonig-dev \
     && docker-php-ext-install pdo_mysql mbstring \
-    && a2enmod rewrite headers \
     && rm -rf /var/lib/apt/lists/*
+
+# Ensure only the PHP-compatible Apache MPM is enabled
+RUN a2dismod mpm_event mpm_worker mpm_prefork || true
+RUN a2enmod mpm_prefork rewrite headers
 
 # Configure Apache and protect private uploads
 RUN printf '%s\n' \
@@ -22,7 +25,6 @@ RUN printf '%s\n' \
 
 WORKDIR /var/www/html
 
-# Copy application files
 COPY . /var/www/html/
 
 # Create upload directories
@@ -34,5 +36,5 @@ RUN mkdir -p \
     && chown -R www-data:www-data uploads \
     && chmod -R 750 uploads
 
-# Configure Railway port and persistent volume permissions
+# Configure Railway port and volume permissions
 CMD ["bash", "-lc", "set -e; PORT=${PORT:-8080}; mkdir -p uploads/avatars uploads/ids uploads/private/id_documents uploads/private/claim_evidence; chown www-data:www-data uploads uploads/avatars uploads/ids uploads/private uploads/private/id_documents uploads/private/claim_evidence; chmod 750 uploads uploads/avatars uploads/ids uploads/private uploads/private/id_documents uploads/private/claim_evidence; sed -i \"s/Listen 80/Listen ${PORT}/\" /etc/apache2/ports.conf; sed -i \"s/<VirtualHost \\*:80>/<VirtualHost *:${PORT}>/\" /etc/apache2/sites-available/000-default.conf; apache2-foreground"]
