@@ -1,55 +1,30 @@
-# Sensitive external configuration & credentials
-_config/
-*_config/
-finditback_mail.php
-.env
-.env.*
-*.local.php
 
-# Runtime uploaded user files & private documents
-uploads/*
-!uploads/.htaccess
-!uploads/private/
-uploads/private/*
-!uploads/private/.htaccess
-!uploads/private/claim_evidence/
-uploads/private/claim_evidence/*
-!uploads/private/claim_evidence/.htaccess
-!uploads/private/id_documents/
-uploads/private/id_documents/*
-!uploads/private/id_documents/.htaccess
-!uploads/avatars/
-uploads/avatars/*
-!uploads/avatars/.htaccess
-
-# Backups, logs & temp artifacts
-*.bak
-*.log
-*.tmp
-_backups/
-scratch/
-
-
-# Secrets and environment files
+# Environment and secrets
 .env
 .env.*
 !.env.example
+*.local.php
 config/secrets.php
+config/_config/
+_config/
+*_config/
+finditback_mail.php
 
-# Private user uploads
-uploads/ids/
-uploads/private/
-uploads/avatars/
+# Uploaded user files (keep only security rules)
+uploads/*
+!uploads/.htaccess
 
-# Temporary and backup files
+# Backups and temporary files
+*.bak
 *.log
 *.tmp
-*.bak
 *.old
 *.zip
 *.sql.gz
+_backups/
+scratch/
 
-# Operating system and editor files
+# OS and editor files
 .DS_Store
 Thumbs.db
 .vscode/
@@ -58,21 +33,13 @@ Thumbs.db
 test.php
 phpinfo.php
 
-# User-uploaded files and private data
-uploads/*
-!uploads/.htaccess
+# Admin setup utilities
+create_admin.php
+verify_railway_config.php
+powershell.bat
 
-# Uploaded user files
-uploads/*
-!uploads/.htaccess
-
-# Suspicious temporary files - review before removing
+# Accidental temporary root files
 /fetch())
 /fetchColumn()
 /fetchColumn().PHP_EOL
 /file($f))
-
-# Admin setup utility - exclude until reviewed
-/create_admin.php
-
-/powershell.bat

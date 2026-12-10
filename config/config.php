@@ -1,12 +1,49 @@
 <?php
-define('DB_HOST', 'localhost');
-define('DB_NAME', 'findly_db');
-define('DB_USER', 'root');
-define('DB_PASS', '');
-define('BASE_URL', '/LostandFoundSystem/');
+// Helper to resolve configuration value from environment variable with a safe fallback
+$_fibEnvOrDefault = static function (string $envKey, $default) {
+    $val = getenv($envKey);
+    return ($val !== false && $val !== '') ? $val : $default;
+};
+
+// Database configuration (uses Railway MySQL environment variables when set, falling back to local XAMPP defaults)
+if (!defined('DB_HOST')) {
+    define('DB_HOST', (string)$_fibEnvOrDefault('MYSQLHOST', 'localhost'));
+}
+if (!defined('DB_PORT')) {
+    $_fibRawPort = (int)$_fibEnvOrDefault('MYSQLPORT', '3306');
+    define('DB_PORT', $_fibRawPort > 0 ? $_fibRawPort : 3306);
+    unset($_fibRawPort);
+}
+if (!defined('DB_NAME')) {
+    define('DB_NAME', (string)$_fibEnvOrDefault('MYSQLDATABASE', 'findly_db'));
+}
+if (!defined('DB_USER')) {
+    define('DB_USER', (string)$_fibEnvOrDefault('MYSQLUSER', 'root'));
+}
+if (!defined('DB_PASS')) {
+    $_fibEnvPass = getenv('MYSQLPASSWORD');
+    define('DB_PASS', $_fibEnvPass !== false ? (string)$_fibEnvPass : '');
+    unset($_fibEnvPass);
+}
+
+// Application base path (override with BASE_URL=/ or FIB_BASE_URL=/ on Railway)
+if (!defined('BASE_URL')) {
+    $_fibRawBase = (string)$_fibEnvOrDefault('BASE_URL', $_fibEnvOrDefault('FIB_BASE_URL', '/LostandFoundSystem/'));
+    $_fibTrimBase = trim($_fibRawBase, '/');
+    define('BASE_URL', $_fibTrimBase === '' ? '/' : '/' . $_fibTrimBase . '/');
+    unset($_fibRawBase, $_fibTrimBase);
+}
 
 // Trusted canonical application URL used for verification & password-reset links (never trust HTTP_HOST)
-define('APP_URL', 'http://localhost/LostandFoundSystem/');
+if (!defined('APP_URL')) {
+    $_fibRailwayDomain = getenv('RAILWAY_PUBLIC_DOMAIN');
+    $_fibDefaultAppUrl = ($_fibRailwayDomain !== false && trim((string)$_fibRailwayDomain) !== '')
+        ? 'https://' . rtrim(trim((string)$_fibRailwayDomain), '/') . BASE_URL
+        : 'http://localhost/LostandFoundSystem/';
+    $_fibRawAppUrl = (string)$_fibEnvOrDefault('APP_URL', $_fibEnvOrDefault('FIB_APP_URL', $_fibDefaultAppUrl));
+    define('APP_URL', rtrim(trim($_fibRawAppUrl), '/') . '/');
+    unset($_fibRailwayDomain, $_fibDefaultAppUrl, $_fibRawAppUrl);
+}
 
 // Prevent raw PHP error/path disclosure in HTTP responses while preserving server diagnostics in logs
 if (PHP_SAPI !== 'cli') {
@@ -22,12 +59,6 @@ if (is_string($_fibExternalMailConfig) && $_fibExternalMailConfig !== '' && is_f
     require_once $_fibExternalMailConfig;
 }
 unset($_fibExternalMailConfig);
-
-// Helper to resolve constant from environment variable -> fallback
-$_fibEnvOrDefault = static function (string $envKey, $default) {
-    $val = getenv($envKey);
-    return ($val !== false && $val !== '') ? $val : $default;
-};
 
 // Gmail / PHPMailer SMTP configuration (prefer _config/finditback_mail.php or FIB_* environment variables)
 if (!defined('SMTP_ENABLED')) {
