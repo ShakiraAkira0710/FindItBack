@@ -33,8 +33,7 @@ Thumbs.db
 test.php
 phpinfo.php
 
-# Admin setup utilities
-create_admin.php
+# Local setup/helper utilities
 verify_railway_config.php
 powershell.bat
 
@@ -43,3 +42,5 @@ powershell.bat
 /fetchColumn()
 /fetchColumn().PHP_EOL
 /file($f))
+
+generate_admin_hash.php

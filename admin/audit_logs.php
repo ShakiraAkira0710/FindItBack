@@ -218,6 +218,7 @@ require __DIR__ . '/../includes/header.php';
                                         'login_success'                 => ['cls' => 'fib-badge-success', 'label' => 'Login Success'],
                                         'login_blocked_inactive'        => ['cls' => 'fib-badge-danger',  'label' => 'Login Blocked'],
                                         'promote_admin'                 => ['cls' => 'fib-badge-primary', 'label' => 'Admin Promoted'],
+                                        'revoke_admin'                  => ['cls' => 'fib-badge-warning', 'label' => 'Admin Revoked'],
                                         default                         => ['cls' => 'fib-badge-primary', 'label' => ucwords(str_replace('_', ' ', $log['action']))]
                                     };
                                     ?>

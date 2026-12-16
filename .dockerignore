@@ -11,7 +11,6 @@
 
 config/secrets.php
 config/_config/
-create_admin.php
 verify_railway_config.php
 powershell.bat
 
